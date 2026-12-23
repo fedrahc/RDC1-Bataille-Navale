@@ -1,1 +1,39 @@
-<!-- Person A-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Partie en cours 
+  - sous-marin SM4 touché-coulé en A8 B8
+  - contre-torpilleur CT3 touché en J6 J7 (J8 encore intact)
+  - 7 coups tombés à l'eau
+  Attendu : valide XSD, valide jeu, 1 coulé (SM4), 1 touché (CT3),
+            7 coups à l'eau, partie non terminée.
+-->
+<grille xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../XSD/bataille_navale.xsd">
+  <flotte>
+    <porteAvions id="PA1"><case col="E" ligne="10"/><case col="F" ligne="10"/><case col="G" ligne="10"/><case col="H" ligne="10"/><case col="I" ligne="10"/><case col="J" ligne="10"/></porteAvions>
+    <croiseur id="C1"><case col="G" ligne="1"/><case col="H" ligne="1"/><case col="I" ligne="1"/><case col="J" ligne="1"/></croiseur>
+    <croiseur id="C2"><case col="A" ligne="3"/><case col="A" ligne="4"/><case col="A" ligne="5"/><case col="A" ligne="6"/></croiseur>
+    <contreTorpilleur id="CT1"><case col="D" ligne="1"/><case col="D" ligne="2"/><case col="D" ligne="3"/></contreTorpilleur>
+    <contreTorpilleur id="CT2"><case col="F" ligne="3"/><case col="G" ligne="3"/><case col="H" ligne="3"/></contreTorpilleur>
+    <contreTorpilleur id="CT3"><case col="J" ligne="6"/><case col="J" ligne="7"/><case col="J" ligne="8"/></contreTorpilleur>
+    <sousMarin id="SM1"><case col="A" ligne="1"/><case col="B" ligne="1"/></sousMarin>
+    <sousMarin id="SM2"><case col="J" ligne="3"/><case col="J" ligne="4"/></sousMarin>
+    <sousMarin id="SM3"><case col="F" ligne="6"/><case col="F" ligne="7"/></sousMarin>
+    <sousMarin id="SM4"><case col="A" ligne="8"/><case col="B" ligne="8"/></sousMarin>
+  </flotte>
+  <tirs>
+    <!-- touchés -->
+    <tir col="A" ligne="8"/>
+    <tir col="B" ligne="8"/>
+    <tir col="J" ligne="6"/>
+    <tir col="J" ligne="7"/>
+    <!-- à l'eau -->
+    <tir col="C" ligne="4"/>
+    <tir col="F" ligne="5"/>
+    <tir col="G" ligne="5"/>
+    <tir col="B" ligne="6"/>
+    <tir col="H" ligne="6"/>
+    <tir col="D" ligne="7"/>
+    <tir col="H" ligne="8"/>
+  </tirs>
+</grille>

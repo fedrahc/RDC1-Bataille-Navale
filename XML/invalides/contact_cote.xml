@@ -1,1 +1,26 @@
-<!-- Person A-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test de contact par un côté 
+  Même flotte que les grilles valides
+  Seul changement : le sous-marin SM2 est placé en I3-J3 au lieu de J3-J4.
+  La case I3 de SM2 est juste à droite de la case H3 de CT2.
+  Attendu : valide XSD, INVALIDE jeu,
+            message : contact entre CT2 (H3) et SM2 (I3) par un côté.
+-->
+<grille xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../XSD/bataille_navale.xsd">
+  <flotte>
+    <porteAvions id="PA1"><case col="E" ligne="10"/><case col="F" ligne="10"/><case col="G" ligne="10"/><case col="H" ligne="10"/><case col="I" ligne="10"/><case col="J" ligne="10"/></porteAvions>
+    <croiseur id="C1"><case col="G" ligne="1"/><case col="H" ligne="1"/><case col="I" ligne="1"/><case col="J" ligne="1"/></croiseur>
+    <croiseur id="C2"><case col="A" ligne="3"/><case col="A" ligne="4"/><case col="A" ligne="5"/><case col="A" ligne="6"/></croiseur>
+    <contreTorpilleur id="CT1"><case col="D" ligne="1"/><case col="D" ligne="2"/><case col="D" ligne="3"/></contreTorpilleur>
+    <contreTorpilleur id="CT2"><case col="F" ligne="3"/><case col="G" ligne="3"/><case col="H" ligne="3"/></contreTorpilleur>
+    <contreTorpilleur id="CT3"><case col="J" ligne="6"/><case col="J" ligne="7"/><case col="J" ligne="8"/></contreTorpilleur>
+    <sousMarin id="SM1"><case col="A" ligne="1"/><case col="B" ligne="1"/></sousMarin>
+    <!-- I3 juste à côté de H3 (CT2) -->
+    <sousMarin id="SM2"><case col="I" ligne="3"/><case col="J" ligne="3"/></sousMarin>
+    <sousMarin id="SM3"><case col="F" ligne="6"/><case col="F" ligne="7"/></sousMarin>
+    <sousMarin id="SM4"><case col="A" ligne="8"/><case col="B" ligne="8"/></sousMarin>
+  </flotte>
+  <tirs/>
+</grille>
