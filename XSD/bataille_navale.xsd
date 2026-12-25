@@ -1,1 +1,90 @@
 <!-- Person A-->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Coordonnées (colonne, ligne, cases) -->
+  <xs:simpleType name="colonneType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-J]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ligneType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="caseType">
+    <xs:attribute name="col"   type="colonneType" use="required"/>
+    <xs:attribute name="ligne" type="ligneType"   use="required"/>
+  </xs:complexType>
+
+  <!-- Bateaux (un type pour chaque longueur) -->
+  <xs:complexType name="navire6">
+    <xs:sequence>
+      <xs:element name="case" type="caseType" minOccurs="6" maxOccurs="6"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="navire4">
+    <xs:sequence>
+      <xs:element name="case" type="caseType" minOccurs="4" maxOccurs="4"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="navire3">
+    <xs:sequence>
+      <xs:element name="case" type="caseType" minOccurs="3" maxOccurs="3"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="navire2">
+    <xs:sequence>
+      <xs:element name="case" type="caseType" minOccurs="2" maxOccurs="2"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- Grille du jeu (une grille vide est valide) -->
+  <xs:element name="grille">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="flotte" minOccurs="0">
+          <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+              <xs:element name="porteAvions" type="navire6"/>
+              <xs:element name="croiseur" type="navire4"/>
+              <xs:element name="contreTorpilleur" type="navire3"/>
+              <xs:element name="sousMarin" type="navire2"/>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- Potentiel tirs reçus de l'adversaire -->
+        <xs:element name="tirs" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tir" type="caseType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- Utilisatiuon unique de chaque case -->
+    <xs:unique name="tirUnique">
+      <xs:selector xpath="tirs/tir"/>
+      <xs:field xpath="@col"/>
+      <xs:field xpath="@ligne"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>
+
+    
