@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg width="900" height="550" viewBox="0 0 900 550" xmlns="http://www.w3.org/2000/svg">
+    <title>Prototype Touché-Coulé</title>
+    <desc>Maquette de la grille 10x10 et du panneau d'information</desc>
+
+    <g transform="translate(40, 40)">
+        <!-- Fond de la grille (10x10 cases de 40px) -->
+        <rect x="0" y="0" width="400" height="400" style="fill: #EBF5FB; stroke: #1B4F72; stroke-width: 2;"/>
+
+
+        <!-- Exemple de labels (A au-dessus, 1 à gauche) -->
+        <text x="20" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">A</text>
+        <text x="60" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">B</text>
+        <text x="100" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">C</text>
+        <text x="140" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">D</text>
+        <text x="180" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">E</text>
+        <text x="220" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">F</text>
+        <text x="260" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">G</text>
+        <text x="300" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">H</text>
+        <text x="340" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">I</text>
+        <text x="380" y="-10" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">J</text>
+
+        <text x="-15" y="25" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">1</text>
+        <text x="-15" y="65" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">2</text>
+        <text x="-15" y="105" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">3</text>
+        <text x="-15" y="145" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">4</text>
+        <text x="-15" y="185" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">5</text>
+        <text x="-15" y="225" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">6</text>
+        <text x="-15" y="265" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">7</text>
+        <text x="-15" y="305" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">8</text>
+        <text x="-15" y="345" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">9</text>
+        <text x="-15" y="385" text-anchor="middle" style="font-family: sans-serif; font-size: 16; fill: #1B4F72;">10 </text>
+
+        <!--bateau touché en A1-->
+        <rect x="0" y="0" width="40" height="40" style="fill: #5c40db;"/>
+        <!--missed! en C2-->
+        <circle cx="100" cy="60" r="8" style="fill: #494266;"/>
+        
+    </g>
+
+
+
+
+</svg>
