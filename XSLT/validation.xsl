@@ -3,14 +3,14 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
   <xsl:output method="text" encoding="UTF-8"/>
 
-  <xsl:template match="/">
+  <xsl:template match="/">    
     <xsl:for-each select="grille/flotte/*/case">
       <xsl:variable name="id" select="../@id"/>
       <xsl:variable name="col" select="string-length(substring-before('ABCDEFGHIJ', @col)) + 1"/>
       <xsl:variable name="ligne" select="@ligne"/>
       <xsl:variable name="nom" select="concat(@col, @ligne)"/>
 
-      <xsl:for-each select="/grille/flotte/*[@id != $id]/case">
+      <xsl:for-each select="../following-sibling::*/case">
         <xsl:variable name="col2" select="string-length(substring-before('ABCDEFGHIJ', @col)) + 1"/>
         <xsl:if test="$col2 - $col &lt;= 1 and $col - $col2 &lt;= 1
                       and @ligne - $ligne &lt;= 1 and $ligne - @ligne &lt;= 1">
