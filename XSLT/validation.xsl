@@ -17,6 +17,8 @@
       <xsl:value-of select="$col"/>
       <xsl:text>, ligne </xsl:text>
       <xsl:value-of select="$ligne"/>
+      <xsl:text>, cases des autres bateaux : </xsl:text>
+      <xsl:value-of select="count(/grille/flotte/*[@id != $id]/case)"/>
       <xsl:text>&#10;</xsl:text>
     </xsl:for-each>
   </xsl:template>
