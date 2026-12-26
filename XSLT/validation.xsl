@@ -5,12 +5,18 @@
 
   <xsl:template match="/">
     <xsl:for-each select="grille/flotte/*/case">
-      <xsl:value-of select="../@id"/>
-      <xsl:text> : </xsl:text>
-      <xsl:value-of select="@col"/>
-      <xsl:value-of select="@ligne"/>
-      <xsl:text> -> colonne n° </xsl:text>
-      <xsl:value-of select="string-length(substring-before('ABCDEFGHIJ', @col)) + 1"/>
+      <xsl:variable name="id" select="../@id"/>
+      <xsl:variable name="col" select="string-length(substring-before('ABCDEFGHIJ', @col)) + 1"/>
+      <xsl:variable name="ligne" select="@ligne"/>
+      <xsl:variable name="nom" select="concat(@col, @ligne)"/>
+
+      <xsl:value-of select="$id"/>
+      <xsl:text> </xsl:text>
+      <xsl:value-of select="$nom"/>
+      <xsl:text> : colonne </xsl:text>
+      <xsl:value-of select="$col"/>
+      <xsl:text>, ligne </xsl:text>
+      <xsl:value-of select="$ligne"/>
       <xsl:text>&#10;</xsl:text>
     </xsl:for-each>
   </xsl:template>
